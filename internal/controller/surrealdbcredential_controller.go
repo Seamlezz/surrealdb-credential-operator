@@ -45,7 +45,7 @@ const (
 	annotationForceCleanup = "surrealdb.seamlezz.com/force-cleanup"
 )
 
-var surrealDBUnavailableRequeue = ctrl.Result{Requeue: true}
+var surrealDBUnavailableRequeue = ctrl.Result{RequeueAfter: 10 * time.Second}
 
 // AdminFactory creates a SurrealDB admin client.
 type AdminFactory func(ctx context.Context, endpoint, username, password string, tlsConfig *tls.Config) (surreal.Admin, error)

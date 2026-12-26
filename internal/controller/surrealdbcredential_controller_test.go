@@ -355,7 +355,7 @@ var _ = Describe("SurrealDBCredential Controller", func() {
 		result, err := reconciler.Reconcile(ctx, req)
 		Expect(err).NotTo(HaveOccurred())
 		Expect(result).NotTo(Equal(reconcile.Result{}))
-		Expect(result.Requeue).To(BeTrue())
+		Expect(result.RequeueAfter).To(BeNumerically(">", 0))
 
 		latest := &surrealdbv1alpha1.SurrealDBCredential{}
 		Expect(k8sClient.Get(ctx, req.NamespacedName, latest)).To(Succeed())
@@ -388,7 +388,7 @@ var _ = Describe("SurrealDBCredential Controller", func() {
 		result, err := failingReconciler.Reconcile(ctx, req)
 		Expect(err).NotTo(HaveOccurred())
 		Expect(result).NotTo(Equal(reconcile.Result{}))
-		Expect(result.Requeue).To(BeTrue())
+		Expect(result.RequeueAfter).To(BeNumerically(">", 0))
 
 		updated := &surrealdbv1alpha1.SurrealDBCredential{}
 		Expect(k8sClient.Get(ctx, req.NamespacedName, updated)).To(Succeed())
