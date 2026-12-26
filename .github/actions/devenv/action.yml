@@ -20,4 +20,8 @@ runs:
         key: build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('go.sum') }}-${{ github.sha }}
         restore-keys: build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('go.sum') }}-
     - shell: bash
-      run: nix profile add nixpkgs#devenv
+      env:
+        PACKAGE: ${{ github.action_path }}/devenv-package.sh
+      run: |
+        package=$("$PACKAGE")
+        nix profile add "$package"
