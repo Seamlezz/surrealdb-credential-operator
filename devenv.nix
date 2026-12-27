@@ -11,7 +11,7 @@ let
   chartRepository = "oci://ghcr.io/seamlezz/charts";
   kindCluster = "surrealdb-credential-operator-test-e2e";
   # The generated files record the generator's version, so it stays pinned here.
-  controllerGen = "go run sigs.k8s.io/controller-tools/cmd/controller-gen@v0.19.0";
+  controllerGen = "go run sigs.k8s.io/controller-tools/cmd/controller-gen@v0.23.0";
   # Not ./...: controller-gen would also walk the Go module cache in .devenv.
   sources = "./api/...;./cmd/...;./internal/...";
   # kind writes the current context, so e2e gets its own kubeconfig and leaves

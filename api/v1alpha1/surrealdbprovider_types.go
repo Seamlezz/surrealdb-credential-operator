@@ -114,7 +114,3 @@ type SurrealDBProviderList struct {
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []SurrealDBProvider `json:"items"`
 }
-
-func init() {
-	SchemeBuilder.Register(&SurrealDBProvider{}, &SurrealDBProviderList{})
-}

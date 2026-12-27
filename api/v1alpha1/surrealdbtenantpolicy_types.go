@@ -109,7 +109,3 @@ type SurrealDBTenantPolicyList struct {
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []SurrealDBTenantPolicy `json:"items"`
 }
-
-func init() {
-	SchemeBuilder.Register(&SurrealDBTenantPolicy{}, &SurrealDBTenantPolicyList{})
-}

@@ -130,7 +130,3 @@ type SurrealDBCredentialList struct {
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []SurrealDBCredential `json:"items"`
 }
-
-func init() {
-	SchemeBuilder.Register(&SurrealDBCredential{}, &SurrealDBCredentialList{})
-}
